@@ -1,18 +1,11 @@
 import { loadStripe } from '@stripe/stripe-js';
+import { BACKEND_URL as BACKEND_URL_FROM_ENV, STRIPE_PUBLISHABLE_KEY, esc } from './config.js';
 
-// **¡SOLUCIÓN DE ENTORNO AUTOMÁTICA!**
-// Si el frontend está en localhost, usa localhost.
-// Si el frontend está en Railway, usa la URL de producción de Railway.
-const IS_LOCAL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-
-const BACKEND_URL = IS_LOCAL
-    ? 'http://localhost:3001' // Para desarrollo
-    : 'https://tienda-rompopes-backend-production.up.railway.app'; // Para producción en Railway
+const BACKEND_URL = BACKEND_URL_FROM_ENV;
 
 document.addEventListener('DOMContentLoaded', async function() {
-    // Cargar Stripe con tu clave pública
-    // Reemplaza 'TU_CLAVE_PUBLICA_DE_STRIPE' con la clave que se muestra en la captura de pantalla (la que empieza con 'pk_test_...')
-    const stripe = await loadStripe('pk_test_51S5dJU8FJ9ygvYVrnk9yFPAxkcONQBBcf4g6Al2dywMhWqgoE7Iy7ibwu5nowje5yfYXsPsoHwRQ4bVIRuDXgNS500onrVltlx');
+    // Cargar Stripe con la clave pública (viene de VITE_STRIPE_PUBLISHABLE_KEY)
+    const stripe = await loadStripe(STRIPE_PUBLISHABLE_KEY);
     const elements = stripe.elements();
 
     // Crear el elemento de la tarjeta
@@ -38,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async function() {
             const itemElement = document.createElement('div');
             itemElement.className = 'order-item';
             itemElement.innerHTML = `
-                <span class="order-item-name">${item.name} x${item.quantity}</span>
+                <span class="order-item-name">${esc(item.name)} x${esc(item.quantity)}</span>
                 <span class="order-item-price">$${(item.price * item.quantity).toFixed(2)}</span>
             `;
             orderItemsContainer.appendChild(itemElement);
@@ -102,7 +95,7 @@ document.addEventListener('DOMContentLoaded', async function() {
                 const response = await fetch(`${BACKEND_URL}/api/orders/create-payment-intent`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ amount: Math.round(total * 100) }) // El total en centavos
+                    body: JSON.stringify({ items: cartItems.map(i => ({ name: i.name, quantity: i.quantity })) }) // el servidor calcula el monto
                 });
 
                 const paymentIntentResult = await response.json();
@@ -173,9 +166,9 @@ document.addEventListener('DOMContentLoaded', async function() {
                         <i class='bx bx-check-circle'></i>
                         <h2>¡Pedido realizado con éxito! 🎉</h2>
                         <p>Tu pedido ha sido procesado correctamente.</p>
-                        <p>El número de tu pedido es: <strong>${result.order.id}</strong></p>
+                        <p>El número de tu pedido es: <strong>${esc(result.order.id)}</strong></p>
                         <p>Recibirás un correo electrónico de confirmación en breve.</p>
-                        <a href="/src/tracking.html?orderId=${result.order.id}" class="tracking-link">
+                        <a href="/src/tracking.html?orderId=${encodeURIComponent(result.order.id)}" class="tracking-link">
                             Seguir mi pedido <i class='bx bx-right-arrow-alt'></i>
                         </a>
                         <a href="/" class="home-link">Volver a la tienda</a>

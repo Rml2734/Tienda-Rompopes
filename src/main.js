@@ -1,3 +1,5 @@
+import { BACKEND_URL, esc, safeImgUrl } from './config.js';
+
 const header = document.querySelector('header');
 const menu = document.querySelector('#menu-icon');
 const navlist = document.querySelector('.navlist');
@@ -70,9 +72,9 @@ function updateCartDOM() {
             const cartItem = document.createElement('div');
             cartItem.className = 'cart-item';
             cartItem.innerHTML = `
-                <img src="${item.img}" alt="${item.name}">
+                <img src="${safeImgUrl(item.img)}" alt="${esc(item.name)}">
                 <div class="cart-item-details">
-                    <h4>${item.name}</h4>
+                    <h4>${esc(item.name)}</h4>
                     <div class="cart-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
                     <div class="quantity">
                         <button class="minus" data-index="${index}">-</button>
@@ -195,7 +197,7 @@ const prevReview = document.querySelector("#prev-review");
 const nextReview = document.querySelector("#next-review");
 let currentIndex = 0;
 let selectedRating = 0;
-const backendUrl = 'http://localhost:3001';
+const backendUrl = BACKEND_URL;
 
 // Función para obtener las reseñas del backend
 // Variable para saber cuántas reseñas hay en el conjunto original
@@ -295,12 +297,12 @@ function renderReviews() {
         const reviewCard = document.createElement("div");
         reviewCard.classList.add("review-card");
         
-        const starsHtml = generateStarRating(review.calificacion || review.rating);
+        const starsHtml = generateStarRating(Number(review.calificacion || review.rating) || 0);
         
         reviewCard.innerHTML = `
-            <img src="${review.imagen || review.image}" alt="Foto de perfil de ${review.nombre || review.name}" class="profile">
-            <h3>${review.nombre || review.name}</h3>
-            <p>"${review.texto || review.text}"</p>
+            <img src="${safeImgUrl(review.imagen || review.image)}" alt="Foto de perfil de ${esc(review.nombre || review.name)}" class="profile">
+            <h3>${esc(review.nombre || review.name)}</h3>
+            <p>"${esc(review.texto || review.text)}"</p>
             <div class="star-rating">
                 ${starsHtml}
             </div>
