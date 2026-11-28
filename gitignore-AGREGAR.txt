@@ -1,5 +1,0 @@
-Agrega estas líneas al final del .gitignore de la tienda (ya está node_modules y dist):
-
-.env
-.env.*
-!.env.example

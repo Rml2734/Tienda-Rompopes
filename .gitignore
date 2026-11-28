@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 debug.css
+.env
+.env.*
+!.env.example
