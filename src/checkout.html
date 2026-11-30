@@ -6,7 +6,13 @@
     <title>Finalizar Compra - Rompopes Don Nino</title>
     <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
     <link rel="stylesheet" href="/src/checkout.css">
-   
+    <style>
+        .pay-info { background: #fff8ec; border: 1px solid #ff9f0d; border-radius: 8px; padding: 12px 14px; margin: 12px 0; color: #333; line-height: 1.5; }
+        .demo-banner { background: #e8f1ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; color: #1e3a8a; font-size: 0.95rem; }
+        .sinpe-box { background: #fff8ec; border: 1px solid #ff9f0d; border-radius: 8px; padding: 14px; margin: 16px 0; text-align: left; color: #333; line-height: 1.6; }
+        .sinpe-box h3 { margin: 0 0 8px; }
+        .sinpe-box .wa-link { display: inline-block; margin-top: 8px; padding: 8px 14px; background: #25d366; color: #fff; border-radius: 6px; text-decoration: none; font-weight: 600; }
+    </style>
 </head>
 <body>
     <div class="checkout-container">
@@ -52,21 +58,19 @@
                     </div>
 
                     <h2>Método de Pago</h2>
-                    
-                    <div class="payment-methods">
-                        <div class="payment-option">
-                            <input type="radio" id="credit-card" name="paymentMethod" value="credit-card" checked>
-                            <label for="credit-card">Tarjeta de crédito/débito</label>
-                        </div>
-                        
-                        <div class="payment-option">
-                            <input type="radio" id="cash" name="paymentMethod" value="cash">
-                            <label for="cash">Pago contra entrega</label>
-                        </div>
+
+                    <div id="demo-banner" class="demo-banner" style="display: none;"></div>
+
+                    <!-- Los métodos disponibles los carga checkout.js desde el servidor -->
+                    <div class="payment-methods" id="payment-methods"></div>
+
+                    <div id="sinpe-info" class="pay-info" style="display: none;"></div>
+                    <div id="cash-info" class="pay-info" style="display: none;">
+                        Pagás en efectivo cuando recibís tu pedido.
                     </div>
 
-                    <div id="card-element" class="credit-card-form">
-                        </div>
+                    <div id="card-element" class="credit-card-form" style="display: none;">
+                    </div>
 
                     <div id="card-errors" role="alert"></div>
 

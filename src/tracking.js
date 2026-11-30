@@ -41,7 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('order-number').textContent = order.id;
     document.getElementById('order-date').textContent = new Date(order.created_at).toLocaleDateString();
     document.getElementById('order-total').textContent = `$${order.total}`;
-    document.getElementById('order-payment').textContent = order.payment_method;
+    const PAYMENT_LABELS = { 'sinpe': 'SINPE Móvil', 'cash': 'Contra entrega', 'credit-card': 'Tarjeta' };
+    const paymentStatus = order.payment_status === 'paid' ? 'pago confirmado' : 'pago pendiente';
+    document.getElementById('order-payment').textContent =
+      `${PAYMENT_LABELS[order.payment_method] || order.payment_method} (${paymentStatus})`;
 
     document.getElementById('customer-name').textContent = order.customer_name;
     document.getElementById('customer-address').textContent = order.customer_address;
