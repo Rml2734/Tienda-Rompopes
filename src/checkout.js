@@ -152,7 +152,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     const orderData = {
       ...customerData,
       items: cartItems.map(i => ({ name: i.name, quantity: i.quantity })),
-      payment_method: paymentMethod
+      payment_method: paymentMethod,
+      is_adult: document.getElementById('is-adult').checked,
+      accepted_terms: document.getElementById('accept-terms').checked
     };
 
     if (paymentMethod === 'credit-card') {

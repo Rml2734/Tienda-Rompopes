@@ -1,3 +1,4 @@
+import './agegate.js'; // verificación de mayoría de edad
 import { BACKEND_URL, esc, safeImgUrl, resolveImg, fetchProducts, reconcileCart } from './config.js';
 
 const header = document.querySelector('header');

@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #1c1c1c;
+  color: #d9d9d9;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.75;
+}
+.legal-header {
+  background: #232323;
+  border-bottom: 1px solid #333;
+  padding: 1rem 1.25rem;
+}
+.legal-header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.legal-brand { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.legal-brand span { color: #ff9f0d; }
+.legal-back { color: #ff9f0d; text-decoration: none; font-weight: 500; }
+.legal-back:hover { text-decoration: underline; }
+.legal-main { max-width: 860px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.legal-main h1 { color: #fff; font-size: 2rem; margin: 0 0 0.25rem; line-height: 1.25; }
+.legal-updated { color: #999; font-size: 0.9rem; margin: 0 0 1.5rem; }
+.legal-main h2 { color: #ff9f0d; font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+.legal-main p, .legal-main li { font-size: 0.97rem; }
+.legal-main ul { padding-left: 1.4rem; }
+.legal-main a { color: #ffb84d; }
+.legal-box {
+  background: #262626;
+  border: 1px solid #3a3a3a;
+  border-left: 4px solid #ff9f0d;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+.legal-box p { margin: 0.25rem 0; }
+.legal-box strong { color: #fff; }
+.legal-warning {
+  background: #2b2417;
+  border: 1px solid #ff9f0d;
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0;
+  color: #ffd9a0;
+}
+.legal-footer {
+  border-top: 1px solid #333;
+  padding: 1.25rem;
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+}
+.legal-footer a { color: #ffb84d; margin: 0 0.5rem; }

@@ -10,6 +10,10 @@
         .pay-info { background: #fff8ec; border: 1px solid #ff9f0d; border-radius: 8px; padding: 12px 14px; margin: 12px 0; color: #333; line-height: 1.5; }
         .demo-banner { background: #e8f1ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; color: #1e3a8a; font-size: 0.95rem; }
         .sinpe-box { background: #fff8ec; border: 1px solid #ff9f0d; border-radius: 8px; padding: 14px; margin: 16px 0; text-align: left; color: #333; line-height: 1.6; }
+        .consent-box { margin: 16px 0; text-align: left; }
+        .consent-row { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; font-size: 0.92rem; line-height: 1.45; color: #333; cursor: pointer; }
+        .consent-row input { margin-top: 3px; width: 18px; height: 18px; flex: 0 0 auto; }
+        .consent-row a { color: #d97800; }
         .sinpe-box h3 { margin: 0 0 8px; }
         .sinpe-box .wa-link { display: inline-block; margin-top: 8px; padding: 8px 14px; background: #25d366; color: #fff; border-radius: 6px; text-decoration: none; font-weight: 600; }
     </style>
@@ -73,6 +77,17 @@
                     </div>
 
                     <div id="card-errors" role="alert"></div>
+
+                    <div class="consent-box">
+                        <label class="consent-row">
+                            <input type="checkbox" id="is-adult" required>
+                            <span>Confirmo que soy <strong>mayor de 18 años</strong>. Este sitio vende bebidas con contenido alcohólico.</span>
+                        </label>
+                        <label class="consent-row">
+                            <input type="checkbox" id="accept-terms" required>
+                            <span>He leído y acepto los <a href="/src/terminos.html" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="/src/privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.</span>
+                        </label>
+                    </div>
 
                     <button type="submit" class="submit-btn">Realizar Pedido</button>
                 </form>

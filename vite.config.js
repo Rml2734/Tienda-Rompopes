@@ -6,7 +6,9 @@ export default defineConfig({
       input: {
         main: './index.html',
         checkout: './src/checkout.html',
-        tracking: './src/tracking.html'
+        tracking: './src/tracking.html',
+        terminos: './src/terminos.html',
+        privacidad: './src/privacidad.html'
       }
     }
   },
