@@ -1,4 +1,4 @@
-import { BACKEND_URL, esc, safeImgUrl } from './config.js';
+import { BACKEND_URL, esc, safeImgUrl, resolveImg, fetchProducts, reconcileCart } from './config.js';
 
 const header = document.querySelector('header');
 const menu = document.querySelector('#menu-icon');
@@ -596,6 +596,66 @@ function showNotification(message, type) {
 }
 
 // ==========================
+// Productos (vienen del servidor)
+// ==========================
+function renderProducts(container, products) {
+    if (!products.length) {
+        container.innerHTML = '<p class="shop-loading">Pronto tendremos productos nuevos.</p>';
+        return;
+    }
+    container.innerHTML = products.map(p => {
+        const img = resolveImg(p.image_url);
+        const imgSrc = safeImgUrl(img);
+        const price = Number(p.price).toFixed(2);
+        const action = p.sold_out
+            ? `<span class="sold-out">Agotado</span>`
+            : `<a href="#" class="add-to-cart" data-name="${esc(p.name)}" data-price="${esc(price)}" data-img="${imgSrc}">Comprar</a>`;
+        const quantity = p.sold_out ? '' : `
+            <div class="quantity">
+                <button class="minus">-</button>
+                <span>1</span>
+                <button class="plus">+</button>
+            </div>`;
+        return `
+        <div class="row${p.sold_out ? ' is-sold-out' : ''}">
+            <div class="imagen-producto">${imgSrc ? `<img src="${imgSrc}" alt="${esc(p.name)}" />` : ''}</div>
+            <h3>${esc(p.name)}</h3>
+            ${p.description ? `<p>${esc(p.description)}</p>` : ''}
+            <div class="in-text">
+                <div class="price"><h6>$${esc(price)}</h6></div>
+                <div class="s-btn">${action}</div>
+            </div>${quantity}
+        </div>`;
+    }).join('');
+}
+
+async function initShop() {
+    const container = document.querySelector('.shop-content');
+    try {
+        const products = await fetchProducts();
+        renderProducts(container, products);
+
+        // Poner al día el carrito guardado (precios nuevos, productos agotados o retirados)
+        const { cart, removed } = reconcileCart(cartItemsData, products);
+        if (removed.length || JSON.stringify(cart) !== JSON.stringify(cartItemsData)) {
+            cartItemsData = cart;
+            saveCartToLocalStorage();
+            updateCartDOM();
+            updateCartTotal();
+            if (removed.length) {
+                showNotification(`Se quitaron del carrito (ya no disponibles): ${removed.join(', ')}`, 'error');
+            }
+        }
+    } catch (error) {
+        console.error('Error cargando productos:', error);
+        container.innerHTML = '<p class="shop-loading">No pudimos cargar los productos. Intentá recargar la página.</p>';
+    }
+    // Los botones se activan después de dibujar los productos
+    setupAddToCartListeners();
+    setupProductQuantityButtons();
+}
+
+// ==========================
 // Inicializar todo
 // ==========================
 document.addEventListener('DOMContentLoaded', () => {
@@ -611,8 +671,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     setInterval(nextSlide, 5000);
     
-    setupAddToCartListeners();
-    setupProductQuantityButtons();
+    initShop(); // carga los productos y activa los botones de compra
     updateCartDOM();
     updateCartTotal();
 

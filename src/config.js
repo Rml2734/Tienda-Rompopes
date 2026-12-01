@@ -10,8 +10,37 @@ export function esc(value) {
   ));
 }
 
-// Solo permite imágenes https o rutas propias (evita javascript: u otras URLs raras)
+// Solo permite imágenes https, rutas propias o localhost (evita javascript: u otras URLs raras)
 export function safeImgUrl(url) {
   const u = String(url ?? '');
-  return /^(https:\/\/|\/|\.\/|assets\/|img\/)/i.test(u) ? esc(u) : '';
+  return /^(https:\/\/|http:\/\/localhost(:\d+)?\/|\/|\.\/|assets\/|img\/)/i.test(u) ? esc(u) : '';
+}
+
+// Las fotos subidas desde el panel viven en el backend (/uploads/...); las de la tienda (/images/...) son propias
+export function resolveImg(url) {
+  const u = String(url ?? '');
+  return u.startsWith('/uploads/') ? BACKEND_URL + u : u;
+}
+
+// Productos desde el servidor (precio, foto y si está agotado)
+export async function fetchProducts() {
+  const response = await fetch(`${BACKEND_URL}/api/products`);
+  if (!response.ok) throw new Error('No se pudieron cargar los productos');
+  return response.json();
+}
+
+// Pone al día el carrito con los productos actuales: precios nuevos y quita lo que ya no se puede comprar
+export function reconcileCart(cart, products) {
+  const byName = new Map(products.map(p => [p.name, p]));
+  const removed = [];
+  const updated = [];
+  for (const item of cart) {
+    const product = byName.get(item.name);
+    if (!product || product.sold_out) {
+      removed.push(item.name);
+      continue;
+    }
+    updated.push({ ...item, price: product.price, img: resolveImg(product.image_url) || item.img });
+  }
+  return { cart: updated, removed };
 }

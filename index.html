@@ -13,6 +13,23 @@
 
     <link rel="icon" type="image/svg+xml" href="/images/tienda.ico" />
     <!-- "/vite.svg" -->
+      <style>
+      .shop-loading { grid-column: 1 / -1; text-align: center; padding: 2rem 0; opacity: 0.8; }
+      .sold-out { display: inline-block; padding: 0.45rem 1rem; border-radius: 20px; background: #e0e0e0; color: #666; font-weight: 600; }
+      .row.is-sold-out .imagen-producto img { opacity: 0.5; }
+
+      /* ===== Tarjetas de producto siempre del mismo tamaño, sin importar la foto ===== */
+      /* Columnas iguales: antes la foto más grande ensanchaba su columna */
+      .shop-content { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-items: stretch; }
+      .shop-content .row { display: flex; flex-direction: column; min-width: 0; }
+      /* Marco fijo para la foto: se recorta al centro, nunca se estira */
+      .shop-content .row .imagen-producto { flex: 0 0 auto; width: 100%; height: 300px; overflow: hidden; }
+      .shop-content .row .imagen-producto img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+      /* Descripción de máximo 3 líneas para que todas las tarjetas queden parejas */
+      .shop-content .row p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      /* Precio y botón siempre abajo, alineados entre tarjetas */
+      .shop-content .row .in-text { margin-top: auto; }
+    </style>
   </head>
   <body>
     <!--Header-->
@@ -137,275 +154,7 @@
       </div>
 
       <div class="shop-content">
-        <div class="row">
-          <div class="imagen-producto">
-            <img
-              src="/images/RompopeTradicional.jpg"
-              alt="Rompope tradicional"
-            />
-          </div>
-          <h3>Rompope Tradicional</h3>
-          <p>Descripcion del Producto</p>
-          <div class="in-text">
-            <div class="price">
-              <h6>$12.99</h6>
-            </div>
-            <div class="s-btn">
-              <a
-                href="#"
-                class="add-to-cart"
-                data-name="Rompope Tradicional"
-                data-price="12.99"
-                data-img="/images/RompopeTradicional.jpg"
-                >Comprar</a
-              >
-            </div>
-          </div>
-          <div class="quantity">
-            <button class="minus">-</button>
-            <span>1</span>
-            <button class="plus">+</button>
-          </div>
-          <!--
-            <div class="top-icon">
-              <a href="#"><i class="bx bx-heart"></i></a>
-            </div>
-            -->
-        </div>
-
-        <div class="row">
-          <div class="imagen-producto">
-            <img src="/images/CremaDeHigos.jpg" alt="Crema de higos" />
-          </div>
-          <h3>Crema de Higos</h3>
-          <p>Descripcion del producto</p>
-          <div class="in-text">
-            <div class="price">
-              <h6>$15.99</h6>
-            </div>
-            <div class="s-btn">
-              <a
-                href="#"
-                class="add-to-cart"
-                data-name="Crema de Higos"
-                data-price="15.99"
-                data-img="/images/CremaDeHigos.jpg"
-                >Comprar</a
-              >
-            </div>
-          </div>
-          <div class="quantity">
-            <button class="minus">-</button>
-            <span>1</span>
-            <button class="plus">+</button>
-          </div>
-          <!--
-          <div class="top-icon">
-            <a href="#"><i class="bx bx-heart"></i></a>
-          </div>
-          -->
-        </div>
-
-        <div class="row">
-          <div class="imagen-producto">
-            <img src="/images/CremaDeCaramelo.jpg" alt="Crema de Caramelo" />
-          </div>
-          <h3>Crema de Caramelo</h3>
-          <p>Descripcion del producto</p>
-          <div class="in-text">
-            <div class="price">
-              <h6>$18.99</h6>
-            </div>
-            <div class="s-btn">
-              <a
-                href="#"
-                class="add-to-cart"
-                data-name="Crema de Caramelo"
-                data-price="18.99"
-                data-img="/images/CremaDeCaramelo.jpg"
-                >Comprar</a
-              >
-            </div>
-          </div>
-          <div class="quantity">
-            <button class="minus">-</button>
-            <span>1</span>
-            <button class="plus">+</button>
-          </div>
-          <!--
-          <div class="top-icon">
-            <a href="#"><i class="bx bx-heart"></i></a>
-          </div>
-          -->
-        </div>
-
-        <div class="row">
-          <div class="imagen-producto">
-            <img src="/images/rompopemoka.jpg" alt="Crema de moka" />
-          </div>
-
-          <h3>Crema de Moka</h3>
-          <p>Descripcion del producto</p>
-          <div class="in-text">
-            <div class="price">
-              <h6>$14.99</h6>
-            </div>
-            <div class="s-btn">
-              <a
-                href="#"
-                class="add-to-cart"
-                data-name="Crema de Moka"
-                data-price="14.99"
-                data-img="/images/rompopemoka.jpg"
-                >Comprar</a
-              >
-            </div>
-          </div>
-          <div class="quantity">
-            <button class="minus">-</button>
-            <span>1</span>
-            <button class="plus">+</button>
-          </div>
-          <!--
-          <div class="top-icon">
-            <a href="#"><i class="bx bx-heart"></i></a>
-          </div>
-          -->
-        </div>
-
-        <div class="row">
-          <div class="imagen-producto">
-            <img src="/images/rompopemoka.jpg" alt="Crema de chocolate" />
-          </div>
-          <h3>Crema de Chocolate</h3>
-          <p>Descripcion del producto</p>
-          <div class="in-text">
-            <div class="price">
-              <h6>$14.99</h6>
-            </div>
-            <div class="s-btn">
-              <a
-                href="#"
-                class="add-to-cart"
-                data-name="Crema de Chocolate"
-                data-price="14.99"
-                data-img="/images/rompopemoka.jpg"
-                >Comprar</a
-              >
-            </div>
-          </div>
-          <div class="quantity">
-            <button class="minus">-</button>
-            <span>1</span>
-            <button class="plus">+</button>
-          </div>
-          <!--
-          <div class="top-icon">
-            <a href="#"><i class="bx bx-heart"></i></a>
-          </div>
-          -->
-        </div>
-
-        <div class="row">
-          <div class="imagen-producto">
-            <img src="/images/cremademani.jpg" alt="Crema de Mani" />
-          </div>
-          <h3>Crema de Mani</h3>
-          <p>Descripcion del producto</p>
-          <div class="in-text">
-            <div class="price">
-              <h6>$14.99</h6>
-            </div>
-            <div class="s-btn">
-              <a
-                href="#"
-                class="add-to-cart"
-                data-name="Crema de mani"
-                data-price="14.99"
-                data-img="/images/cremademani.jpg"
-                >Comprar</a
-              >
-            </div>
-          </div>
-          <div class="quantity">
-            <button class="minus">-</button>
-            <span>1</span>
-            <button class="plus">+</button>
-          </div>
-          <!--
-          <div class="top-icon">
-            <a href="#"><i class="bx bx-heart"></i></a>
-          </div>
-          -->
-        </div>
-
-        <div class="row">
-          <div class="imagen-producto">
-            <img src="/images/RompopeDeCoco.jpg" alt="Rompope de coco" />
-          </div>
-          <h3>Rompope de Coco</h3>
-          <p>Descripcion del Producto</p>
-          <div class="in-text">
-            <div class="price">
-              <h6>$12.99</h6>
-            </div>
-            <div class="s-btn">
-              <a
-                href="#"
-                class="add-to-cart"
-                data-name="Rompope de Coco"
-                data-price="12.99"
-                data-img="/images/RompopeDeCoco.jpg"
-                >Comprar</a
-              >
-            </div>
-          </div>
-          <div class="quantity">
-            <button class="minus">-</button>
-            <span>1</span>
-            <button class="plus">+</button>
-          </div>
-          <!--
-          <div class="top-icon">
-            <a href="#"><i class="bx bx-heart"></i></a>
-          </div>
-          -->
-        </div>
-
-        <div class="row">
-          <div class="imagen-producto">
-            <img src="/images/rompopemoka.jpg" alt="Rompope" />
-          </div>
-          <h3>Nuevo Sabor proximamente</h3>
-          <p>Proximamente</p>
-          <!--
-          <div class="in-text">
-            <div class="price">
-              <h6>$00.00</h6>
-            </div>
-            <div class="s-btn">
-              <a
-                href="#"
-                class="add-to-cart"
-                data-name="Rompope Tradicional"
-                data-price="12.99"
-                data-img="/images/rompopemoka.jpg"
-                >Comprar</a
-              >
-            </div>
-          </div>
-          
-
-          <div class="quantity">
-            <button class="minus">-</button>
-            <span>1</span>
-            <button class="plus">+</button>
-          </div>
-          <div class="top-icon">
-            <a href="#"><i class="bx bx-heart"></i></a>
-          </div>
-          -->
-        </div>
+        <p class="shop-loading">Cargando productos...</p>
       </div>
 
       <!--

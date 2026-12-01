@@ -1,5 +1,5 @@
 import { loadStripe } from '@stripe/stripe-js';
-import { BACKEND_URL, STRIPE_PUBLISHABLE_KEY, esc } from './config.js';
+import { BACKEND_URL, STRIPE_PUBLISHABLE_KEY, esc, fetchProducts, reconcileCart } from './config.js';
 
 const METHOD_LABELS = {
   'sinpe': 'SINPE Móvil',
@@ -27,7 +27,20 @@ document.addEventListener('DOMContentLoaded', async function () {
   const spinner = document.getElementById('loading-spinner');
 
   // ---- Carrito (los precios que se ven son solo informativos: el servidor calcula el total real)
-  const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+  let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+  // Poner al día el carrito: precios actuales y sin productos agotados o retirados
+  try {
+    const rec = reconcileCart(cartItems, await fetchProducts());
+    if (rec.removed.length) {
+      alert('Estos productos ya no están disponibles y se quitaron de tu carrito: ' + rec.removed.join(', '));
+    }
+    cartItems = rec.cart;
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+  } catch (error) {
+    console.error('No se pudo actualizar el carrito:', error);
+  }
+
   let subtotal = 0;
 
   if (cartItems.length === 0) {
