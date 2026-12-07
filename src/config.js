@@ -44,3 +44,23 @@ export function reconcileCart(cart, products) {
   }
   return { cart: updated, removed };
 }
+
+// Datos públicos del negocio (pie de página, métodos de pago, costo de envío...)
+export async function fetchPublicSettings() {
+  const response = await fetch(`${BACKEND_URL}/api/settings/public`);
+  if (!response.ok) throw new Error('No se pudieron cargar los datos del negocio');
+  return response.json();
+}
+
+// ---- Moneda de la tienda: dólares ($12.99) o colones (₡6 500). La define el panel de administración.
+let currentCurrency = 'USD';
+export function setCurrency(currency) {
+  if (currency === 'USD' || currency === 'CRC') currentCurrency = currency;
+}
+export function formatMoney(amount, currency = currentCurrency) {
+  const n = Number(amount || 0);
+  if (currency === 'CRC') {
+    return '₡' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+  }
+  return '$' + n.toFixed(2);
+}

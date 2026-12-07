@@ -10,6 +10,7 @@
         .pay-info { background: #fff8ec; border: 1px solid #ff9f0d; border-radius: 8px; padding: 12px 14px; margin: 12px 0; color: #333; line-height: 1.5; }
         .demo-banner { background: #e8f1ff; border: 1px solid #3b82f6; border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; color: #1e3a8a; font-size: 0.95rem; }
         .sinpe-box { background: #fff8ec; border: 1px solid #ff9f0d; border-radius: 8px; padding: 14px; margin: 16px 0; text-align: left; color: #333; line-height: 1.6; }
+        #delivery-place { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; background: #fff; color: #333; }
         .consent-box { margin: 16px 0; text-align: left; }
         .consent-row { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; font-size: 0.92rem; line-height: 1.45; color: #333; cursor: pointer; }
         .consent-row input { margin-top: 3px; width: 18px; height: 18px; flex: 0 0 auto; }
@@ -59,6 +60,15 @@
                             <label for="postalCode">Código postal</label>
                             <input type="text" id="postalCode" name="postalCode" required>
                         </div>
+                    </div>
+
+                    <div id="delivery-section" style="display: none;">
+                        <h2>Entrega</h2>
+                        <div class="form-group">
+                            <label for="delivery-place">¿Dónde le entregamos?</label>
+                            <select id="delivery-place" name="deliveryPlace"></select>
+                        </div>
+                        <div id="delivery-note" class="pay-info" style="display: none;"></div>
                     </div>
 
                     <h2>Método de Pago</h2>

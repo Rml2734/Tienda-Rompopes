@@ -1,4 +1,4 @@
-import { BACKEND_URL, esc } from './config.js';
+import { BACKEND_URL, esc, formatMoney } from './config.js';
 
 const STATUS_ORDER = ['pending', 'processing', 'shipped', 'delivered'];
 
@@ -40,7 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function displayOrderDetails(order) {
     document.getElementById('order-number').textContent = order.id;
     document.getElementById('order-date').textContent = new Date(order.created_at).toLocaleDateString();
-    document.getElementById('order-total').textContent = `$${order.total}`;
+    document.getElementById('order-total').textContent =
+      order.shipping_pending ? `${formatMoney(order.total, order.currency)} + envío por cotizar` : formatMoney(order.total, order.currency);
     const PAYMENT_LABELS = { 'sinpe': 'SINPE Móvil', 'cash': 'Contra entrega', 'credit-card': 'Tarjeta' };
     const paymentStatus = order.payment_status === 'paid' ? 'pago confirmado' : 'pago pendiente';
     document.getElementById('order-payment').textContent =
@@ -57,9 +58,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const row = document.createElement('tr');
       row.innerHTML = `
         <td>${esc(item.name)}</td>
-        <td>$${esc(item.price)}</td>
+        <td>${formatMoney(item.price, order.currency)}</td>
         <td>${esc(item.quantity)}</td>
-        <td>$${(Number(item.price) * Number(item.quantity)).toFixed(2)}</td>
+        <td>${formatMoney(Number(item.price) * Number(item.quantity), order.currency)}</td>
       `;
       tbody.appendChild(row);
     });

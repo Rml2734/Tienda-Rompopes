@@ -1,5 +1,5 @@
 import './agegate.js'; // verificación de mayoría de edad
-import { BACKEND_URL, esc, safeImgUrl, resolveImg, fetchProducts, reconcileCart } from './config.js';
+import { BACKEND_URL, esc, safeImgUrl, resolveImg, fetchProducts, reconcileCart, fetchPublicSettings, setCurrency, formatMoney } from './config.js';
 
 const header = document.querySelector('header');
 const menu = document.querySelector('#menu-icon');
@@ -76,7 +76,7 @@ function updateCartDOM() {
                 <img src="${safeImgUrl(item.img)}" alt="${esc(item.name)}">
                 <div class="cart-item-details">
                     <h4>${esc(item.name)}</h4>
-                    <div class="cart-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
+                    <div class="cart-item-price">${formatMoney(item.price * item.quantity)}</div>
                     <div class="quantity">
                         <button class="minus" data-index="${index}">-</button>
                         <span class="item-quantity">${item.quantity}</span>
@@ -134,7 +134,7 @@ function updateCartTotal() {
     cartItemsData.forEach(item => {
         total += item.price * item.quantity;
     });
-    cartTotal.textContent = `$${total.toFixed(2)}`;
+    cartTotal.textContent = formatMoney(total);
 }
 
 function setupAddToCartListeners() {
@@ -597,6 +597,37 @@ function showNotification(message, type) {
 }
 
 // ==========================
+// Pie de página (viene del panel de administración)
+// ==========================
+async function initFooter() {
+    try {
+        const s = await fetchPublicSettings();
+        const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+        const show = (id, visible) => { const el = document.getElementById(id); if (el) el.style.display = visible ? '' : 'none'; };
+
+        if (s.site_description) setText('footer-description', s.site_description);
+
+        setText('contact-address', s.contact_address || '');
+        show('contact-address-row', Boolean(s.contact_address));
+        setText('contact-phone', s.contact_phone || '');
+        show('contact-phone-row', Boolean(s.contact_phone));
+        setText('contact-schedule', s.contact_schedule || '');
+        show('contact-schedule-row', Boolean(s.contact_schedule));
+        setText('contact-email', s.public_email || '');
+        show('contact-email-row', Boolean(s.public_email));
+
+        const fb = document.getElementById('social-facebook');
+        if (fb) { if (s.facebook_url) fb.href = s.facebook_url; fb.style.display = s.facebook_url ? '' : 'none'; }
+        const ig = document.getElementById('social-instagram');
+        if (ig) { if (s.instagram_url) ig.href = s.instagram_url; ig.style.display = s.instagram_url ? '' : 'none'; }
+        const wa = document.getElementById('social-whatsapp');
+        if (wa) { if (s.whatsapp) wa.href = 'https://wa.me/' + String(s.whatsapp).replace(/\D/g, ''); wa.style.display = s.whatsapp ? '' : 'none'; }
+    } catch (error) {
+        console.error('No se pudo cargar el pie de página:', error);
+    }
+}
+
+// ==========================
 // Productos (vienen del servidor)
 // ==========================
 function renderProducts(container, products) {
@@ -607,7 +638,7 @@ function renderProducts(container, products) {
     container.innerHTML = products.map(p => {
         const img = resolveImg(p.image_url);
         const imgSrc = safeImgUrl(img);
-        const price = Number(p.price).toFixed(2);
+        const price = String(Number(p.price));
         const action = p.sold_out
             ? `<span class="sold-out">Agotado</span>`
             : `<a href="#" class="add-to-cart" data-name="${esc(p.name)}" data-price="${esc(price)}" data-img="${imgSrc}">Comprar</a>`;
@@ -623,7 +654,7 @@ function renderProducts(container, products) {
             <h3>${esc(p.name)}</h3>
             ${p.description ? `<p>${esc(p.description)}</p>` : ''}
             <div class="in-text">
-                <div class="price"><h6>$${esc(price)}</h6></div>
+                <div class="price"><h6>${esc(formatMoney(p.price))}</h6></div>
                 <div class="s-btn">${action}</div>
             </div>${quantity}
         </div>`;
@@ -633,8 +664,14 @@ function renderProducts(container, products) {
 async function initShop() {
     const container = document.querySelector('.shop-content');
     try {
-        const products = await fetchProducts();
+        const [products, publicSettings] = await Promise.all([
+            fetchProducts(),
+            fetchPublicSettings().catch(() => ({}))
+        ]);
+        setCurrency(publicSettings.currency); // $ o ₡ según lo que configuró la dueña
         renderProducts(container, products);
+        updateCartDOM();
+        updateCartTotal();
 
         // Poner al día el carrito guardado (precios nuevos, productos agotados o retirados)
         const { cart, removed } = reconcileCart(cartItemsData, products);
@@ -673,6 +710,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(nextSlide, 5000);
     
     initShop(); // carga los productos y activa los botones de compra
+    initFooter(); // contacto, descripción y redes sociales
     updateCartDOM();
     updateCartTotal();
 

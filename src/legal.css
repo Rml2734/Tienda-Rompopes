@@ -30,6 +30,7 @@ body {
 .legal-main h1 { color: #fff; font-size: 2rem; margin: 0 0 0.25rem; line-height: 1.25; }
 .legal-updated { color: #999; font-size: 0.9rem; margin: 0 0 1.5rem; }
 .legal-main h2 { color: #ff9f0d; font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+.legal-main h3 { color: #fff; font-size: 1.05rem; margin: 1.5rem 0 0.4rem; }
 .legal-main p, .legal-main li { font-size: 0.97rem; }
 .legal-main ul { padding-left: 1.4rem; }
 .legal-main a { color: #ffb84d; }
