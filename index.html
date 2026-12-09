@@ -29,6 +29,27 @@
       .shop-content .row p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
       /* Precio y botón siempre abajo, alineados entre tarjetas */
       .shop-content .row .in-text { margin-top: auto; }
+
+      /* ===== Inicio en celulares: el título ya no se sube debajo del menú =====
+         Antes la sección tenía margen negativo (-200px) y una altura mínima basada en el alto de la pantalla,
+         y en algunos celulares (iPhone) el texto quedaba tapado por el menú fijo. */
+      @media (max-width: 860px) {
+        .home {
+          margin-top: 0 !important;
+          min-height: auto !important;      /* la altura depende del contenido, no del tamaño de la pantalla */
+          height: auto !important;
+          align-content: start !important;  /* el contenido empieza arriba, no centrado */
+          padding: 100px 6% 30px !important; /* deja libre el menú fijo de arriba */
+          gap: 1.5rem !important;
+        }
+        .home-text { padding-top: 0 !important; }
+        .home-text h1 { margin-bottom: 1.5rem; }
+        .home-img { margin-top: 0 !important; }
+      }
+      /* En celulares angostos (iPhone SE y similares) el título cabe mejor un poco más chico */
+      @media (max-width: 400px) {
+        :root { --big-font: 2.4rem; }
+      }
     </style>
   </head>
   <body>
